@@ -8,6 +8,7 @@
 
 import { loadPortfolioData } from './data.js';
 import { initProjectsSection, renderProjectsGrid } from './projects.js';
+import { initMotion, observeMotionElements } from './motion.js';
 import {
   downloadGeneratedCv,
   escapeHtml,
@@ -194,6 +195,7 @@ function renderSkills(skills, categoryFilter = activeSkillCategory) {
     blocks || `<div class="empty-state">No skills added for this category yet.</div>`;
 
   animateSkillBars();
+  observeMotionElements(container);
 }
 
 /**
@@ -206,6 +208,7 @@ function animateSkillBars() {
   if (!('IntersectionObserver' in window)) {
     bars.forEach((bar) => {
       bar.style.width = `${bar.getAttribute('data-width')}%`;
+      bar.classList.add('is-filled');
     });
     return;
   }
@@ -216,6 +219,7 @@ function animateSkillBars() {
         if (entry.isIntersecting) {
           const bar = entry.target;
           bar.style.width = `${bar.getAttribute('data-width')}%`;
+          bar.classList.add('is-filled');
           obs.unobserve(bar);
         }
       });
@@ -369,6 +373,8 @@ function renderPortfolio(data) {
   renderExperience(data.experience);
   renderEducation(data.education);
   renderContactInfo(data.profile);
+  initMotion();
+  observeMotionElements();
 }
 
 /**
@@ -382,7 +388,17 @@ function initNavigation() {
 
   const toggleMobileDrawer = (open) => {
     if (!mobileDrawer || !mobileBtn) return;
-    mobileDrawer.hidden = !open;
+    if (open) {
+      mobileDrawer.hidden = false;
+      requestAnimationFrame(() => {
+        if (mobileBtn.getAttribute('aria-expanded') === 'true') mobileDrawer.classList.add('is-open');
+      });
+    } else {
+      mobileDrawer.classList.remove('is-open');
+      window.setTimeout(() => {
+        if (!mobileDrawer.classList.contains('is-open')) mobileDrawer.hidden = true;
+      }, 240);
+    }
     mobileBtn.setAttribute('aria-expanded', String(open));
     const iconSpan = mobileBtn.querySelector('.btn-icon');
     if (iconSpan) iconSpan.innerHTML = getIconSvg(open ? 'x' : 'menu');

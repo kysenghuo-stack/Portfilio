@@ -33,8 +33,8 @@ import {
   showToast,
 } from './utils.js';
 
-const DEMO_USERNAME = 'admin';
-const DEMO_PASSWORD = 'admin123';
+const DEMO_USERNAME = 'Ky Senghuo';
+const DEMO_PASSWORD = 'adminsenghuo';
 
 const PANEL_TITLES = {
   overview: 'Dashboard Overview',
@@ -867,6 +867,8 @@ function switchTab(tabName) {
     const isTarget = panel.id === `panel-${tabName}`;
     panel.hidden = !isTarget;
     panel.classList.toggle('active', isTarget);
+    panel.classList.remove('panel-entering');
+    if (isTarget) requestAnimationFrame(() => panel.classList.add('panel-entering'));
   });
 
   const titleEl = document.getElementById('activePanelTitle');

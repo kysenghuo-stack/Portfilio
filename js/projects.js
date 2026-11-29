@@ -5,16 +5,19 @@
  */
 
 import { escapeHtml, getIconSvg, sanitizeUrl } from './utils.js';
+import { observeMotionElements } from './motion.js';
 
 let currentProjects = [];
 let activeCategory = 'All';
+let filterTransitionToken = 0;
+let modalCloseTimer;
 
 /**
  * Renders the project cards grid based on active category filter.
  * @param {Array} projects
  * @param {string} category
  */
-export function renderProjectsGrid(projects, category = activeCategory) {
+export function renderProjectsGrid(projects, category = activeCategory, animateEntrance = false) {
   currentProjects = Array.isArray(projects) ? projects : [];
   activeCategory = category;
 
@@ -36,7 +39,7 @@ export function renderProjectsGrid(projects, category = activeCategory) {
   }
 
   grid.innerHTML = filtered
-    .map((project) => {
+    .map((project, index) => {
       const thumb = sanitizeUrl(project.image, 'assets/images/project-web-lms.svg');
       const github = sanitizeUrl(project.githubUrl, '#');
       const live = sanitizeUrl(project.liveUrl, '#');
@@ -45,7 +48,7 @@ export function renderProjectsGrid(projects, category = activeCategory) {
         .join('');
 
       return `
-        <article class="project-card" data-project-id="${escapeHtml(project.id)}">
+        <article class="project-card${animateEntrance ? ' is-filtering-in' : ''}" style="--filter-delay:${index * 70}ms" data-project-id="${escapeHtml(project.id)}">
           <div class="project-thumb-wrap">
             <img src="${escapeHtml(thumb)}" alt="${escapeHtml(project.name)} preview" class="project-thumb" loading="lazy">
             <span class="project-category-badge">${escapeHtml(project.category)}</span>
@@ -73,6 +76,7 @@ export function renderProjectsGrid(projects, category = activeCategory) {
       `;
     })
     .join('');
+  observeMotionElements(grid);
 }
 
 /**
@@ -83,6 +87,8 @@ export function openProjectModal(projectId) {
   const modal = document.getElementById('projectModal');
   const body = document.getElementById('projectModalBody');
   if (!modal || !body) return;
+  window.clearTimeout(modalCloseTimer);
+  modalCloseTimer = undefined;
 
   const project = currentProjects.find((p) => p.id === projectId);
   if (!project) return;
@@ -127,6 +133,9 @@ export function openProjectModal(projectId) {
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => {
+    if (!modal.hidden && !modalCloseTimer) modal.classList.add('is-open');
+  });
 }
 
 /**
@@ -135,7 +144,11 @@ export function openProjectModal(projectId) {
 export function closeProjectModal() {
   const modal = document.getElementById('projectModal');
   if (!modal) return;
-  modal.hidden = true;
+  modal.classList.remove('is-open');
+  modalCloseTimer = window.setTimeout(() => {
+    modal.hidden = true;
+    modalCloseTimer = undefined;
+  }, 260);
   document.body.style.overflow = '';
 }
 
@@ -159,7 +172,17 @@ export function initProjectsSection() {
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
 
-    renderProjectsGrid(currentProjects, btn.getAttribute('data-category') || 'All');
+    const category = btn.getAttribute('data-category') || 'All';
+    const request = ++filterTransitionToken;
+    const cards = gridEl?.querySelectorAll('.project-card');
+    if (!cards?.length) {
+      renderProjectsGrid(currentProjects, category, true);
+      return;
+    }
+    cards.forEach((card) => card.classList.add('is-filtering-out'));
+    window.setTimeout(() => {
+      if (request === filterTransitionToken) renderProjectsGrid(currentProjects, category, true);
+    }, 190);
   });
 
   gridEl?.addEventListener('click', (event) => {

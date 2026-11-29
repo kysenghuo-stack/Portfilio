@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Portfolio 2026 - Interactive Effects & Micro-Interactions
+   Navbar Scroll Glass, Nav Underlines, Button Glows, Card Spotlights & Cursor
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Transparent-to-Blurred Navbar & Animated Nav Underlines
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  transition:
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.scrolled {
+  background: var(--bg-header);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-logo {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.brand-logo:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.48);
+}
+
+.nav-link {
+  position: relative;
+  overflow: visible;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  opacity: 0;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.nav-link.active {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. Button & Filter Micro-Interactions
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 360ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms ease,
+    color 200ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366F1 0%, #0EA5E9 50%, #06B6D4 100%);
+  background-size: 200% auto;
+  background-position: 0% 50%;
+}
+
+.btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(99, 102, 241, 0.4),
+    0 0 18px rgba(6, 182, 212, 0.28);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.16);
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.filter-pill {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.filter-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.14);
+}
+
+.filter-pill:active {
+  transform: scale(0.97);
+}
+
+/* Social Media Icons */
+.social-btn {
+  position: relative;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 240ms ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px) scale(1.1) rotate(-6deg);
+  color: #FFFFFF;
+  border-color: rgba(99, 102, 241, 0.7);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(6, 182, 212, 0.85));
+  box-shadow:
+    0 8px 20px rgba(99, 102, 241, 0.35),
+    0 0 14px rgba(6, 182, 212, 0.3);
+}
+
+.social-btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   3. Project Cards: Gradient Border, Mouse Spotlight, Zoom & Tag Lift
+   -------------------------------------------------------------------------- */
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease,
+    box-shadow 320ms ease;
+}
+
+/* Animated Gradient Border Overlay */
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #6366F1, #0EA5E9, #06B6D4);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 300ms ease;
+}
+
+/* Mouse-Follow Spotlight Layer */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.14),
+    rgba(6, 182, 212, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 280ms ease;
+}
+
+[data-theme="light"] .project-card::after {
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.09),
+    rgba(6, 182, 212, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: transparent;
+  box-shadow:
+    var(--shadow-lg),
+    0 12px 32px rgba(99, 102, 241, 0.18);
+}
+
+.project-card:hover::before,
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-thumb {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-thumb {
+  transform: scale(1.06);
+}
+
+.tech-tag,
+.tag-chip {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tech-tag:hover,
+.tag-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.55);
+  background: rgba(6, 182, 212, 0.2);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   4. Skills, Experience, Education & Contact Card Micro-Interactions
+   -------------------------------------------------------------------------- */
+
+.skill-card {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow:
+    var(--shadow-md),
+    0 0 22px rgba(99, 102, 241, 0.16);
+}
+
+.skill-icon-box {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.skill-card:hover .skill-icon-box {
+  transform: scale(1.12) rotate(-4deg);
+  background: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.28);
+}
+
+.timeline-item,
+.education-card,
+.about-story,
+.about-info,
+.contact-info-card,
+.contact-form-card,
+.skill-category-block {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 300ms ease;
+}
+
+.timeline-item:hover,
+.education-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.42);
+  box-shadow: var(--shadow-md), 0 0 24px rgba(99, 102, 241, 0.14);
+}
+
+.timeline-item::before {
+  transition: transform 280ms ease, box-shadow 280ms ease, background-color 280ms ease;
+}
+
+.timeline-item:hover::before {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.28), 0 0 16px rgba(6, 182, 212, 0.55);
+}
+
+.edu-icon-badge {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.education-card:hover .edu-icon-badge {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 0 28px rgba(99, 102, 241, 0.42);
+}
+
+.contact-method-item {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.contact-method-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   5. Desktop-Only Interactive Cursor Follower
+   -------------------------------------------------------------------------- */
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  border: 1.5px solid rgba(99, 102, 241, 0.55);
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.16) 0%, rgba(99, 102, 241, 0.06) 60%, transparent 100%);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.22);
+  will-change: transform, opacity;
+  transition:
+    opacity 220ms ease,
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.cursor-follower.is-visible {
+  opacity: 1;
+}
+
+.cursor-follower.is-hover-interactive {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-color: rgba(6, 182, 212, 0.8);
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, rgba(99, 102, 241, 0.1) 65%, transparent 100%);
+}
+
+.cursor-follower.is-hover-card {
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border-color: rgba(14, 165, 233, 0.65);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 72%);
+}
+
+[data-theme="light"] .cursor-follower {
+  border-color: rgba(79, 70, 229, 0.45);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.04) 60%, transparent 100%);
+  box-shadow: 0 0 16px rgba(79, 70, 229, 0.15);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-follower {
+    display: none !important;
+  }
+
+  .project-card::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .filter-pill,
+  .social-btn,
+  .project-card,
+  .project-thumb,
+  .skill-card,
+  .skill-icon-box,
+  .timeline-item,
+  .education-card,
+  .edu-icon-badge,
+  .contact-method-item,
+  .nav-link::after {
+    transition: none !important;
+  }
+}
