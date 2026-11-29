@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Portfolio 2026 - Responsive Layout Breakpoints
+   Supports: 1440px+, 1024px, 768px, 375px+
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* Laptop / Small Desktop (1024px) */
+@media (max-width: 1080px) {
+  .hero-container {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overview-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet (768px - 960px) */
+@media (max-width: 960px) {
+  .nav-links,
+  .admin-nav-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-badges,
+  .hero-cta,
+  .hero-social {
+    justify-content: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .avatar-frame {
+    width: min(290px, 85vw);
+  }
+
+  .chip-top {
+    left: -8px;
+  }
+
+  .chip-bottom {
+    right: -8px;
+  }
+
+  /* Admin Tablet Sidebar Drawer */
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 272px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .form-row-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (<= 768px down to 375px) */
+@media (max-width: 768px) {
+  .section {
+    padding-block: 68px;
+  }
+
+  .timeline-columns,
+  .form-row-2,
+  .form-row-3,
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-topbar {
+    padding: 14px 18px;
+  }
+
+  .topbar-actions .btn span:last-child {
+    display: none;
+  }
+
+  .admin-content {
+    padding: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-row {
+    grid-template-columns: 1fr;
+  }
+
+  .education-card {
+    flex-direction: column;
+    padding: 24px;
+  }
+}
+
+/* Small Mobile (<= 480px, incl. 375px) */
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--header-height) + 26px);
+    padding-bottom: 52px;
+  }
+
+  .avatar-frame {
+    width: 240px;
+    padding: 14px;
+  }
+
+  .floating-chip {
+    display: none;
+  }
+
+  .about-story,
+  .about-info,
+  .contact-info-card,
+  .contact-form-card,
+  .skill-category-block,
+  .timeline-item,
+  .admin-card,
+  .login-card,
+  .modal-dialog {
+    padding: 20px;
+  }
+
+  .personal-info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .personal-info-item dd {
+    text-align: left;
+  }
+
+  .project-actions .btn-details {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .footer-container,
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

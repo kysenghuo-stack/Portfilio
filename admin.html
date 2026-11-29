@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard for managing KY SENGHUO's Portfolio 2026 data in LocalStorage and JSON.">
+  <title>Admin Dashboard | Portfolio 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-body">
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Login View -->
+  <main id="loginView" class="admin-login-wrapper">
+    <div class="login-card glass-card">
+      <div class="login-header">
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-name">Portfolio Admin</span>
+        </div>
+        <h1>Sign In to Dashboard</h1>
+        <p class="muted-copy">Manage your portfolio content, projects, skills, and JSON backups.</p>
+      </div>
+
+      <div class="demo-credentials-box">
+        <div class="demo-badge">Frontend Demo Auth</div>
+        <p><strong>Username:</strong> <code>admin</code> &nbsp;|&nbsp; <strong>Password:</strong> <code>admin123</code></p>
+        <small>Note: Client-side demonstration only; changes persist in browser LocalStorage.</small>
+      </div>
+
+      <form id="loginForm" class="styled-form" novalidate>
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" autocomplete="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter password" required>
+        </div>
+
+        <div id="loginError" class="form-error-banner" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <span class="btn-icon" data-icon="lock"></span>
+          <span>Login to Dashboard</span>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html" class="back-link">
+          <span class="inline-icon" data-icon="arrow-left"></span>
+          <span>Back to Portfolio Website</span>
+        </a>
+        <button type="button" id="loginThemeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="admin-layout" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo" title="Return to live site">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-name">Portfolio CMS</span>
+        </a>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar">
+          <span class="btn-icon" data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="sidebar-link active" data-tab="overview">
+          <span class="btn-icon" data-icon="layout"></span>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="profile">
+          <span class="btn-icon" data-icon="user"></span>
+          <span>Profile</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="about">
+          <span class="btn-icon" data-icon="info"></span>
+          <span>About Section</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="skills">
+          <span class="btn-icon" data-icon="code"></span>
+          <span>Skills</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="projects">
+          <span class="btn-icon" data-icon="folder"></span>
+          <span>Projects</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="experience">
+          <span class="btn-icon" data-icon="briefcase"></span>
+          <span>Experience</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="education">
+          <span class="btn-icon" data-icon="graduation-cap"></span>
+          <span>Education</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="social">
+          <span class="btn-icon" data-icon="share"></span>
+          <span>Social Links</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="settings">
+          <span class="btn-icon" data-icon="database"></span>
+          <span>JSON &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-outline btn-full btn-sm">
+          <span class="btn-icon" data-icon="external-link"></span>
+          <span>View Live Site</span>
+        </a>
+        <button type="button" id="logoutBtn" class="btn btn-danger-outline btn-full btn-sm">
+          <span class="btn-icon" data-icon="log-out"></span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation sidebar">
+            <span class="btn-icon" data-icon="menu"></span>
+          </button>
+          <div>
+            <h1 id="activePanelTitle" class="topbar-title">Dashboard Overview</h1>
+            <p class="topbar-subtitle" id="storageStatusText">Storage: Checking...</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="adminThemeToggle" class="icon-btn" aria-label="Toggle dark or light theme" title="Toggle theme">
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="topbarExportBtn" class="btn btn-sm btn-secondary">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Export JSON</span>
+          </button>
+          <a href="index.html" class="btn btn-sm btn-primary">
+            <span class="btn-icon" data-icon="external-link"></span>
+            <span>View Portfolio</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- Overview Panel -->
+        <section id="panel-overview" class="admin-panel active">
+          <div class="stats-grid">
+            <article class="stat-card glass-card">
+              <div class="stat-icon accent-indigo"><span data-icon="folder"></span></div>
+              <div>
+                <p class="stat-label">Total Projects</p>
+                <h2 class="stat-value" id="statProjects">0</h2>
+              </div>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-icon accent-cyan"><span data-icon="code"></span></div>
+              <div>
+                <p class="stat-label">Total Skills</p>
+                <h2 class="stat-value" id="statSkills">0</h2>
+              </div>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-icon accent-emerald"><span data-icon="briefcase"></span></div>
+              <div>
+                <p class="stat-label">Work Experience</p>
+                <h2 class="stat-value" id="statExperience">0</h2>
+              </div>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-icon accent-amber"><span data-icon="graduation-cap"></span></div>
+              <div>
+                <p class="stat-label">Education Records</p>
+                <h2 class="stat-value" id="statEducation">0</h2>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <div class="admin-card glass-card">
+              <div class="card-header">
+                <h3>Quick Actions</h3>
+              </div>
+              <div class="quick-actions-grid">
+                <button type="button" class="btn btn-primary" data-quick-action="add-project">
+                  <span class="btn-icon" data-icon="plus"></span>
+                  <span>Add Project</span>
+                </button>
+                <button type="button" class="btn btn-secondary" data-quick-action="add-skill">
+                  <span class="btn-icon" data-icon="plus"></span>
+                  <span>Add Skill</span>
+                </button>
+                <button type="button" class="btn btn-outline" data-quick-action="add-experience">
+                  <span class="btn-icon" data-icon="plus"></span>
+                  <span>Add Experience</span>
+                </button>
+                <button type="button" class="btn btn-outline" data-quick-action="go-settings">
+                  <span class="btn-icon" data-icon="database"></span>
+                  <span>Import / Export JSON</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-card glass-card">
+              <div class="card-header">
+                <h3>Recent Activity</h3>
+                <button type="button" id="clearActivityBtn" class="btn btn-sm btn-outline">Clear Log</button>
+              </div>
+              <ul id="recentActivityList" class="activity-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Panel -->
+        <section id="panel-profile" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Profile</h3>
+                <p class="muted-copy">Update your hero banner, contact metadata, and profile photo.</p>
+              </div>
+            </div>
+
+            <form id="profileForm" class="styled-form" novalidate>
+              <div class="profile-avatar-editor">
+                <img id="profileAvatarPreview" src="assets/images/profile-avatar.svg" alt="Profile avatar preview" class="avatar-preview-img">
+                <div class="avatar-editor-controls">
+                  <div class="form-group">
+                    <label for="profileAvatarUrl">Profile Image URL or Path</label>
+                    <input type="text" id="profileAvatarUrl" placeholder="assets/images/profile-avatar.svg">
+                  </div>
+                  <div class="avatar-upload-row">
+                    <label for="profileAvatarUpload" class="btn btn-sm btn-secondary upload-label">
+                      <span class="btn-icon" data-icon="upload"></span>
+                      <span>Upload Image</span>
+                    </label>
+                    <input type="file" id="profileAvatarUpload" accept="image/*" hidden>
+                    <button type="button" id="resetAvatarBtn" class="btn btn-sm btn-outline">Use Default Avatar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profileName">Full Name <span class="required">*</span></label>
+                  <input type="text" id="profileName" required>
+                </div>
+                <div class="form-group">
+                  <label for="profileTitle">Job Title <span class="required">*</span></label>
+                  <input type="text" id="profileTitle" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profileShortIntro">Short Introduction <span class="required">*</span></label>
+                <textarea id="profileShortIntro" rows="3" required></textarea>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profileLocation">Location <span class="required">*</span></label>
+                  <input type="text" id="profileLocation" required>
+                </div>
+                <div class="form-group">
+                  <label for="profileAvailabilityText">Availability Badge Text</label>
+                  <input type="text" id="profileAvailabilityText" placeholder="Available for opportunities">
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="profileEmail">Email <span class="required">*</span></label>
+                  <input type="email" id="profileEmail" required>
+                </div>
+                <div class="form-group">
+                  <label for="profilePhone">Phone</label>
+                  <input type="text" id="profilePhone">
+                </div>
+                <div class="form-group">
+                  <label for="profileTelegram">Telegram</label>
+                  <input type="text" id="profileTelegram">
+                </div>
+              </div>
+
+              <div class="form-check-row">
+                <input type="checkbox" id="profileIsAvailable" checked>
+                <label for="profileIsAvailable">Show "Available for opportunities" badge on Hero</label>
+              </div>
+
+              <div class="form-actions-end">
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-icon" data-icon="save"></span>
+                  <span>Save Profile</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- About Panel -->
+        <section id="panel-about" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage About Section</h3>
+                <p class="muted-copy">Edit your introduction, career objective, personal information, and interests.</p>
+              </div>
+            </div>
+
+            <form id="aboutForm" class="styled-form" novalidate>
+              <div class="form-group">
+                <label for="aboutIntroInput">Profile Introduction <span class="required">*</span></label>
+                <textarea id="aboutIntroInput" rows="4" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="aboutObjectiveInput">Career Objective <span class="required">*</span></label>
+                <textarea id="aboutObjectiveInput" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="aboutInterestsInput">Professional Interests (comma-separated)</label>
+                <input type="text" id="aboutInterestsInput" placeholder="Clean Architecture, REST APIs, Mobile UI">
+              </div>
+
+              <div class="form-group">
+                <div class="inline-header">
+                  <label>Personal Information Rows</label>
+                  <button type="button" id="addPersonalInfoRowBtn" class="btn btn-sm btn-secondary">
+                    <span class="btn-icon" data-icon="plus"></span>
+                    <span>Add Info Row</span>
+                  </button>
+                </div>
+                <div id="personalInfoRows" class="dynamic-rows"></div>
+              </div>
+
+              <div class="form-actions-end">
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-icon" data-icon="save"></span>
+                  <span>Save About Section</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Skills Panel -->
+        <section id="panel-skills" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Skills</h3>
+                <p class="muted-copy">Add, edit, or delete technical and office skills.</p>
+              </div>
+              <button type="button" id="addSkillBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="plus"></span>
+                <span>Add New Skill</span>
+              </button>
+            </div>
+
+            <div class="table-toolbar">
+              <select id="adminSkillFilter" aria-label="Filter skills by category">
+                <option value="All">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Frameworks and Tools">Frameworks and Tools</option>
+                <option value="Database">Database</option>
+                <option value="Office Skills">Office Skills</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>Category</th>
+                    <th>Proficiency</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="skillsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Panel -->
+        <section id="panel-projects" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Projects</h3>
+                <p class="muted-copy">Update portfolio projects, thumbnails, technologies, and URLs.</p>
+              </div>
+              <button type="button" id="addProjectBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="plus"></span>
+                <span>Add New Project</span>
+              </button>
+            </div>
+
+            <div class="table-toolbar">
+              <select id="adminProjectFilter" aria-label="Filter projects by category">
+                <option value="All">All Categories</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Mobile Development">Mobile Development</option>
+                <option value="Desktop Application">Desktop Application</option>
+                <option value="Database">Database</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Project</th>
+                    <th>Category</th>
+                    <th>Technologies</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience Panel -->
+        <section id="panel-experience" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Work Experience</h3>
+                <p class="muted-copy">Maintain roles, companies, responsibilities, and achievements.</p>
+              </div>
+              <button type="button" id="addExperienceBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="plus"></span>
+                <span>Add Experience</span>
+              </button>
+            </div>
+
+            <div id="experienceAdminList" class="admin-card-list"></div>
+          </div>
+        </section>
+
+        <!-- Education Panel -->
+        <section id="panel-education" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Education</h3>
+                <p class="muted-copy">Maintain degrees, institutions, study periods, and descriptions.</p>
+              </div>
+              <button type="button" id="addEducationBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="plus"></span>
+                <span>Add Education</span>
+              </button>
+            </div>
+
+            <div id="educationAdminList" class="admin-card-list"></div>
+          </div>
+        </section>
+
+        <!-- Social Links Panel -->
+        <section id="panel-social" class="admin-panel" hidden>
+          <div class="admin-card glass-card">
+            <div class="card-header">
+              <div>
+                <h3>Manage Social Links</h3>
+                <p class="muted-copy">Control social profiles displayed across Hero, Contact, and Footer.</p>
+              </div>
+              <button type="button" id="addSocialBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="plus"></span>
+                <span>Add Social Link</span>
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Label</th>
+                    <th>URL</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="socialTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- JSON & Settings Panel -->
+        <section id="panel-settings" class="admin-panel" hidden>
+          <div class="settings-grid">
+            <div class="admin-card glass-card">
+              <h3>Export Portfolio JSON</h3>
+              <p class="muted-copy">
+                Download your current portfolio data (including all LocalStorage edits) as a clean JSON file compatible with <code>data/portfolio.json</code>.
+              </p>
+              <button type="button" id="exportJsonBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="download"></span>
+                <span>Export portfolio.json</span>
+              </button>
+            </div>
+
+            <div class="admin-card glass-card">
+              <h3>Import Portfolio JSON</h3>
+              <p class="muted-copy">
+                Restore or load a previously exported JSON file. The schema is validated before saving to LocalStorage.
+              </p>
+              <div class="import-controls">
+                <label for="importJsonInput" class="btn btn-secondary upload-label">
+                  <span class="btn-icon" data-icon="upload"></span>
+                  <span>Choose JSON File</span>
+                </label>
+                <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+              </div>
+            </div>
+
+            <div class="admin-card glass-card danger-zone">
+              <h3>Reset to Default Data</h3>
+              <p class="muted-copy">
+                Clears your LocalStorage edits and reloads the original baseline from <code>data/portfolio.json</code>.
+              </p>
+              <button type="button" id="resetDefaultBtn" class="btn btn-danger">
+                <span class="btn-icon" data-icon="refresh"></span>
+                <span>Reset to Default Data</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card glass-card tech-note-card">
+            <h3>Static Browser Storage Note</h3>
+            <p class="muted-copy">
+              Because this application runs purely on HTML5, CSS3, and Vanilla JavaScript without a backend server, browser security prevents directly overwriting <code>data/portfolio.json</code> on disk. All edits are saved immediately to <strong>LocalStorage</strong> and automatically loaded on every visit. To update the static source file permanently, export the JSON and replace <code>data/portfolio.json</code>.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable CRUD Modal -->
+  <div id="crudModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle" hidden>
+    <div class="modal-dialog glass-card">
+      <div class="modal-header">
+        <h3 id="crudModalTitle">Modal Title</h3>
+        <button type="button" class="modal-close" id="closeCrudModal" aria-label="Close modal">
+          <span class="btn-icon" data-icon="x"></span>
+        </button>
+      </div>
+      <div id="crudModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+    <div class="modal-dialog modal-sm glass-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close confirmation">
+          <span class="btn-icon" data-icon="x"></span>
+        </button>
+      </div>
+      <p id="confirmModalMessage" class="confirm-message"></p>
+      <div class="modal-footer">
+        <button type="button" id="confirmCancelBtn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

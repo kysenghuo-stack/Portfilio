@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#182235"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="60" y1="60" x2="340" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="120" y1="260" x2="280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="200" fill="url(#bgGrad)"/>
+  <circle cx="310" cy="90" r="70" fill="#6366F1" fill-opacity="0.16"/>
+  <circle cx="85" cy="315" r="80" fill="#06B6D4" fill-opacity="0.14"/>
+  <circle cx="200" cy="200" r="188" stroke="url(#accentGrad)" stroke-width="4" stroke-opacity="0.5"/>
+  <!-- Shoulders & Jacket -->
+  <path d="M84 374C96 306 142 274 200 274C258 274 304 306 316 374" fill="url(#suitGrad)"/>
+  <path d="M168 274L200 330L232 274" fill="#F8FAFC" fill-opacity="0.92"/>
+  <path d="M192 292L200 342L208 292Z" fill="#6366F1"/>
+  <!-- Neck -->
+  <rect x="178" y="236" width="44" height="44" rx="18" fill="#E2B49A"/>
+  <!-- Head -->
+  <rect x="142" y="114" width="116" height="136" rx="56" fill="#F1C7AD"/>
+  <!-- Hair -->
+  <path d="M140 166C140 120 166 96 202 96C240 96 262 122 260 166C252 142 232 130 202 132C174 134 152 144 140 166Z" fill="#0F172A"/>
+  <!-- Glasses -->
+  <rect x="155" y="168" width="38" height="26" rx="8" stroke="#1E293B" stroke-width="4" fill="#06B6D4" fill-opacity="0.08"/>
+  <rect x="207" y="168" width="38" height="26" rx="8" stroke="#1E293B" stroke-width="4" fill="#06B6D4" fill-opacity="0.08"/>
+  <path d="M193 180H207" stroke="#1E293B" stroke-width="4"/>
+  <!-- Eyes & Smile -->
+  <circle cx="174" cy="181" r="4" fill="#0F172A"/>
+  <circle cx="226" cy="181" r="4" fill="#0F172A"/>
+  <path d="M182 214C193 224 207 224 218 214" stroke="#9A5B47" stroke-width="4" stroke-linecap="round"/>
+  <!-- Code badge -->
+  <rect x="266" y="278" width="76" height="36" rx="12" fill="#0B0F19" stroke="url(#accentGrad)" stroke-width="2"/>
+  <text x="304" y="301" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="14" font-weight="700">&lt;/&gt;</text>
+</svg>

@@ -1,0 +1,342 @@
+{
+  "profile": {
+    "name": "KY SENGHUO",
+    "title": "Junior Software Developer",
+    "shortIntro": "Computer Science graduate passionate about building reliable web applications, cross-platform mobile apps, and clean database-driven software solutions.",
+    "location": "Phnom Penh, Cambodia",
+    "availabilityText": "Available for opportunities",
+    "isAvailable": true,
+    "avatar": "assets/images/profile-avatar.svg",
+    "email": "kysenghuo.dev@example.com",
+    "phone": "+855 12 000 000 (Placeholder)",
+    "telegram": "@kysenghuo_placeholder",
+    "cvFilename": "KY_SENGHUO_CV_2026.html"
+  },
+  "about": {
+    "introduction": "I am a detail-oriented Junior Software Developer based in Phnom Penh, Cambodia, with a solid foundation in full-stack web development, mobile application development with Flutter, and relational database design. I enjoy turning real-world operational challenges into clean, intuitive, and maintainable software.",
+    "careerObjective": "Seeking a Junior Software Developer or Full-Stack Developer role where I can contribute to production web, mobile, and business software systems while growing alongside experienced engineering teams.",
+    "personalInfo": [
+      { "label": "Full Name", "value": "KY SENGHUO" },
+      { "label": "Location", "value": "Phnom Penh, Cambodia" },
+      { "label": "Languages", "value": "Khmer (Native), English (Professional)" },
+      { "label": "Focus Areas", "value": "Web Apps, Mobile Apps, SQL Databases" },
+      { "label": "Work Preference", "value": "Full-time / Hybrid / On-site" },
+      { "label": "Availability", "value": "Immediate" }
+    ],
+    "interests": [
+      "Clean Software Architecture",
+      "RESTful API Design",
+      "Cross-Platform Mobile UI",
+      "Database Optimization",
+      "Business Process Automation",
+      "UI/UX & Accessibility"
+    ]
+  },
+  "skills": [
+    {
+      "id": "skill-html",
+      "name": "HTML",
+      "category": "Programming",
+      "proficiency": 92,
+      "icon": "code"
+    },
+    {
+      "id": "skill-css",
+      "name": "CSS",
+      "category": "Programming",
+      "proficiency": 88,
+      "icon": "palette"
+    },
+    {
+      "id": "skill-js",
+      "name": "JavaScript",
+      "category": "Programming",
+      "proficiency": 84,
+      "icon": "terminal"
+    },
+    {
+      "id": "skill-php",
+      "name": "PHP",
+      "category": "Programming",
+      "proficiency": 82,
+      "icon": "server"
+    },
+    {
+      "id": "skill-csharp",
+      "name": "C#",
+      "category": "Programming",
+      "proficiency": 78,
+      "icon": "cpu"
+    },
+    {
+      "id": "skill-dart",
+      "name": "Dart",
+      "category": "Programming",
+      "proficiency": 80,
+      "icon": "smartphone"
+    },
+    {
+      "id": "skill-laravel",
+      "name": "Laravel",
+      "category": "Frameworks and Tools",
+      "proficiency": 82,
+      "icon": "layers"
+    },
+    {
+      "id": "skill-bootstrap",
+      "name": "Bootstrap",
+      "category": "Frameworks and Tools",
+      "proficiency": 88,
+      "icon": "layout"
+    },
+    {
+      "id": "skill-flutter",
+      "name": "Flutter",
+      "category": "Frameworks and Tools",
+      "proficiency": 80,
+      "icon": "smartphone"
+    },
+    {
+      "id": "skill-git",
+      "name": "Git",
+      "category": "Frameworks and Tools",
+      "proficiency": 85,
+      "icon": "git-branch"
+    },
+    {
+      "id": "skill-github",
+      "name": "GitHub",
+      "category": "Frameworks and Tools",
+      "proficiency": 86,
+      "icon": "github"
+    },
+    {
+      "id": "skill-vscode",
+      "name": "VS Code",
+      "category": "Frameworks and Tools",
+      "proficiency": 92,
+      "icon": "code"
+    },
+    {
+      "id": "skill-mysql",
+      "name": "MySQL",
+      "category": "Database",
+      "proficiency": 86,
+      "icon": "database"
+    },
+    {
+      "id": "skill-sqlserver",
+      "name": "SQL Server",
+      "category": "Database",
+      "proficiency": 80,
+      "icon": "database"
+    },
+    {
+      "id": "skill-firebase",
+      "name": "Firebase",
+      "category": "Database",
+      "proficiency": 76,
+      "icon": "flame"
+    },
+    {
+      "id": "skill-word",
+      "name": "Microsoft Word",
+      "category": "Office Skills",
+      "proficiency": 92,
+      "icon": "file-text"
+    },
+    {
+      "id": "skill-excel",
+      "name": "Microsoft Excel",
+      "category": "Office Skills",
+      "proficiency": 88,
+      "icon": "table"
+    },
+    {
+      "id": "skill-data-entry",
+      "name": "Data Entry",
+      "category": "Office Skills",
+      "proficiency": 94,
+      "icon": "clipboard"
+    },
+    {
+      "id": "skill-reporting",
+      "name": "Reporting",
+      "category": "Office Skills",
+      "proficiency": 88,
+      "icon": "bar-chart"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-lms",
+      "name": "Cambodia Campus LMS Portal",
+      "category": "Web Development",
+      "description": "A full-featured learning management web application for university lecturers and students to manage courses, assignments, attendance, and grades.",
+      "details": "Built with Laravel and MySQL, this portal streamlines academic workflows for departments with role-based access control (Admin, Lecturer, Student), file submissions, automated attendance summaries, and exportable semester grade reports.",
+      "image": "assets/images/project-web-lms.svg",
+      "technologies": ["Laravel", "PHP", "MySQL", "Bootstrap", "JavaScript"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/campus-lms-portal",
+      "liveUrl": "https://demo.example.com/campus-lms",
+      "highlights": [
+        "Role-based authentication for students, lecturers, and staff",
+        "Responsive dashboard with course progress and assignment deadlines",
+        "CSV & printable PDF grade report export"
+      ]
+    },
+    {
+      "id": "proj-expense-mobile",
+      "name": "RielTrack Personal Expense App",
+      "category": "Mobile Development",
+      "description": "A bilingual Khmer/English mobile finance tracker supporting dual-currency (KHR & USD) budgeting and cloud backup.",
+      "details": "Developed using Flutter and Dart with Firebase Authentication and Cloud Firestore. Users can log daily expenses in KHR or USD with automatic exchange rate conversion, category budgets, and monthly spending charts.",
+      "image": "assets/images/project-mobile-expense.svg",
+      "technologies": ["Flutter", "Dart", "Firebase", "Cloud Firestore"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/rieltrack-flutter",
+      "liveUrl": "https://demo.example.com/rieltrack",
+      "highlights": [
+        "Dual-currency (KHR/USD) real-time wallet calculation",
+        "Offline-first transaction caching with Firebase sync",
+        "Monthly category budget alerts and clean visual charts"
+      ]
+    },
+    {
+      "id": "proj-pos-desktop",
+      "name": "PhnomPenh Mart POS & Inventory",
+      "category": "Desktop Application",
+      "description": "A Windows desktop Point-of-Sale and warehouse inventory application built for retail shops and mini-marts.",
+      "details": "Engineered in C# (.NET WinForms) backed by Microsoft SQL Server. Supports barcode scanning, fast cashier checkout, low-stock threshold alerts, supplier purchase orders, and daily shift reconciliation reports.",
+      "image": "assets/images/project-desktop-pos.svg",
+      "technologies": ["C#", ".NET", "SQL Server", "Crystal Reports"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/mart-pos-desktop",
+      "liveUrl": "https://demo.example.com/mart-pos",
+      "highlights": [
+        "Sub-second barcode lookup and thermal receipt printing",
+        "Automated stock deduction and reorder alerts",
+        "Role-restricted discount approvals and shift audit logs"
+      ]
+    },
+    {
+      "id": "proj-clinic-db",
+      "name": "MediCare Clinic Database Architecture",
+      "category": "Database",
+      "description": "Normalized relational database schema, stored procedures, and reporting views for an outpatient medical clinic.",
+      "details": "Designed in SQL Server and MySQL to manage patient registrations, doctor schedules, prescriptions, lab results, and billing records with strict referential integrity and indexed reporting queries.",
+      "image": "assets/images/project-database-clinic.svg",
+      "technologies": ["SQL Server", "MySQL", "T-SQL", "ERD Design"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/clinic-database-schema",
+      "liveUrl": "https://demo.example.com/clinic-db-docs",
+      "highlights": [
+        "3NF normalized schema across 18 core clinical entities",
+        "Stored procedures for billing, appointment conflict checks, and inventory",
+        "Optimized analytical views for monthly clinic revenue reporting"
+      ]
+    },
+    {
+      "id": "proj-job-portal",
+      "name": "KhmerTech Career & Internship Board",
+      "category": "Web Development",
+      "description": "A modern job discovery platform connecting Cambodian tech graduates with local software companies and internships.",
+      "details": "Built using HTML5, CSS3, Vanilla JavaScript, and a PHP/MySQL REST backend. Features instant keyword and location filtering, candidate profile builders, and employer applicant tracking.",
+      "image": "assets/images/project-web-jobportal.svg",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/khmertech-jobs",
+      "liveUrl": "https://demo.example.com/khmertech-jobs",
+      "highlights": [
+        "Fast client-side and API-backed job filtering by stack and city",
+        "One-click application tracking for junior candidates",
+        "Clean mobile-first interface optimized for low-bandwidth networks"
+      ]
+    },
+    {
+      "id": "proj-excel-reporting",
+      "name": "Operations Data Entry & Reporting Kit",
+      "category": "Other",
+      "description": "Structured spreadsheet templates, validation macros, and summary dashboards for administrative data entry and monthly KPI reporting.",
+      "details": "Created to standardize weekly and monthly operational reporting. Combines Excel data validation rules, pivot summaries, and automated formatting checklists that reduced manual reporting errors.",
+      "image": "assets/images/project-other-automation.svg",
+      "technologies": ["Microsoft Excel", "Microsoft Word", "Data Entry", "Reporting"],
+      "githubUrl": "https://github.com/kysenghuo-placeholder/ops-reporting-kit",
+      "liveUrl": "https://demo.example.com/ops-reporting-kit",
+      "highlights": [
+        "Standardized input validation reducing duplicate entry mistakes",
+        "Automated monthly KPI rollups and executive summary tables",
+        "Paired SOP documentation formatted in Microsoft Word"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "jobTitle": "Junior Software Developer Intern",
+      "company": "Mekong Digital Solutions (Mock)",
+      "period": "Jun 2025 - Dec 2025",
+      "location": "Phnom Penh, Cambodia",
+      "responsibilities": [
+        "Developed and maintained responsive web modules using HTML5, CSS3, JavaScript, and Laravel.",
+        "Collaborated with senior developers to write MySQL queries, migrations, and REST endpoints.",
+        "Tested mobile UI prototypes in Flutter and documented bug reports via GitHub Issues."
+      ],
+      "achievements": [
+        "Reduced internal report generation time by 35% by optimizing MySQL joins and pagination.",
+        "Delivered an interactive admin dashboard widget ahead of the Q4 client milestone."
+      ]
+    },
+    {
+      "id": "exp-2",
+      "jobTitle": "IT Support & Data Operations Assistant",
+      "company": "Bayon Academic Center (Mock)",
+      "period": "Jan 2024 - May 2025",
+      "location": "Phnom Penh, Cambodia",
+      "responsibilities": [
+        "Managed student enrollment records, accurate data entry, and monthly attendance reporting in Microsoft Excel and Word.",
+        "Maintained local SQL databases and assisted staff with workstation software troubleshooting.",
+        "Prepared structured weekly progress summaries for department coordinators."
+      ],
+      "achievements": [
+        "Standardized spreadsheet templates across 4 departments, improving reporting accuracy.",
+        "Digitized over 1,200 historical student records into a searchable database."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "Bachelor of Science in Computer Science",
+      "university": "Royal University of Phnom Penh (Mock Profile)",
+      "period": "2022 - 2026",
+      "location": "Phnom Penh, Cambodia",
+      "description": "Completed core coursework in Data Structures & Algorithms, Object-Oriented Programming, Web Application Development, Mobile Programming, Database Management Systems, and Software Engineering."
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": "social-github",
+      "platform": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/kysenghuo-placeholder",
+      "label": "@kysenghuo-placeholder"
+    },
+    {
+      "id": "social-linkedin",
+      "platform": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/kysenghuo-placeholder",
+      "label": "in/kysenghuo-placeholder"
+    },
+    {
+      "id": "social-facebook",
+      "platform": "Facebook",
+      "icon": "facebook",
+      "url": "https://facebook.com/kysenghuo.placeholder",
+      "label": "fb.com/kysenghuo.placeholder"
+    },
+    {
+      "id": "social-telegram",
+      "platform": "Telegram",
+      "icon": "send",
+      "url": "https://t.me/kysenghuo_placeholder",
+      "label": "@kysenghuo_placeholder"
+    }
+  ]
+}

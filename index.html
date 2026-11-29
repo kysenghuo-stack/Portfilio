@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Portfolio of KY SENGHUO - Junior Software Developer based in Phnom Penh, Cambodia.">
+  <title>KY SENGHUO | Junior Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Initial Loading Overlay -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+    <p class="loader-text">Loading portfolio...</p>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header & Navigation -->
+  <header id="header" class="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" id="navBrand">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name" id="navBrandName">KY SENGHUO</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <a href="admin.html" class="btn btn-sm btn-outline admin-nav-btn" title="Open Admin Dashboard">
+          <span class="btn-icon" data-icon="shield"></span>
+          <span>Admin</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="btn-icon" data-icon="menu"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <ul class="mobile-nav-links">
+          <li><a href="#home" class="mobile-nav-link" data-section="home">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#experience" class="mobile-nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#education" class="mobile-nav-link" data-section="education">Education</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a href="admin.html" class="btn btn-primary btn-full">
+            <span class="btn-icon" data-icon="shield"></span>
+            <span>Admin Dashboard</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="availability-badge" id="heroAvailability">
+              <span class="status-dot"></span>
+              <span id="heroAvailabilityText">Available for opportunities</span>
+            </span>
+            <span class="location-pill" id="heroLocation">
+              <span class="inline-icon" data-icon="map-pin"></span>
+              <span id="heroLocationText">Phnom Penh, Cambodia</span>
+            </span>
+          </div>
+
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-title" id="heroName">KY SENGHUO</h1>
+          <h2 class="hero-subtitle gradient-text" id="heroRole">Junior Software Developer</h2>
+          <p class="hero-description" id="heroIntro">
+            Computer Science graduate passionate about building reliable web applications, cross-platform mobile apps, and clean database-driven software solutions.
+          </p>
+
+          <div class="hero-cta">
+            <button type="button" id="heroDownloadCvBtn" class="btn btn-primary">
+              <span class="btn-icon" data-icon="download"></span>
+              <span>Download CV</span>
+            </button>
+            <a href="#contact" class="btn btn-secondary">
+              <span class="btn-icon" data-icon="mail"></span>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero-social">
+            <span class="social-label">Connect with me:</span>
+            <div id="heroSocialLinks" class="social-icon-list" aria-label="Social Media Links"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="avatar-frame glass-card">
+            <div class="avatar-ring"></div>
+            <img id="heroAvatar" src="assets/images/profile-avatar.svg" alt="KY SENGHUO profile portrait" class="avatar-img">
+            <div class="floating-chip chip-top glass-card">
+              <span class="inline-icon" data-icon="code"></span>
+              <span>Web &amp; Mobile</span>
+            </div>
+            <div class="floating-chip chip-bottom glass-card">
+              <span class="inline-icon" data-icon="database"></span>
+              <span>SQL &amp; Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Get To Know Me</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Background, career objective, and core focus areas.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story glass-card reveal">
+            <div class="about-block">
+              <h3><span class="inline-icon" data-icon="user"></span> Profile Introduction</h3>
+              <p id="aboutIntro"></p>
+            </div>
+            <div class="about-block">
+              <h3><span class="inline-icon" data-icon="target"></span> Career Objective</h3>
+              <p id="aboutObjective"></p>
+            </div>
+            <div class="about-block">
+              <h3><span class="inline-icon" data-icon="sparkles"></span> Professional Interests</h3>
+              <div id="aboutInterests" class="interest-tags"></div>
+            </div>
+            <div class="about-actions">
+              <button type="button" id="aboutDownloadCvBtn" class="btn btn-primary">
+                <span class="btn-icon" data-icon="download"></span>
+                <span>Download CV</span>
+              </button>
+              <a href="#projects" class="btn btn-outline">
+                <span>Explore Projects</span>
+                <span class="btn-icon" data-icon="arrow-right"></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="about-info glass-card reveal">
+            <h3><span class="inline-icon" data-icon="info"></span> Personal Information</h3>
+            <dl id="aboutPersonalInfo" class="personal-info-list"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Technical Stack</span>
+          <h2 class="section-title">Skills &amp; Proficiency</h2>
+          <p class="section-subtitle">Core languages, frameworks, databases, and office productivity tools.</p>
+        </div>
+
+        <div class="skills-filter-bar reveal" id="skillsFilterBar" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="filter-pill active" data-skill-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-skill-category="Programming" role="tab" aria-selected="false">Programming</button>
+          <button type="button" class="filter-pill" data-skill-category="Frameworks and Tools" role="tab" aria-selected="false">Frameworks &amp; Tools</button>
+          <button type="button" class="filter-pill" data-skill-category="Database" role="tab" aria-selected="false">Database</button>
+          <button type="button" class="filter-pill" data-skill-category="Office Skills" role="tab" aria-selected="false">Office Skills</button>
+        </div>
+
+        <div id="skillsContainer" class="skills-categories"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Featured Work</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">Selected software, mobile, desktop, and database engineering projects.</p>
+        </div>
+
+        <div class="project-filters reveal" id="projectFilters" role="tablist" aria-label="Project Categories">
+          <button type="button" class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-category="Web Development" role="tab" aria-selected="false">Web Development</button>
+          <button type="button" class="filter-pill" data-category="Mobile Development" role="tab" aria-selected="false">Mobile Development</button>
+          <button type="button" class="filter-pill" data-category="Desktop Application" role="tab" aria-selected="false">Desktop Application</button>
+          <button type="button" class="filter-pill" data-category="Database" role="tab" aria-selected="false">Database</button>
+          <button type="button" class="filter-pill" data-category="Other" role="tab" aria-selected="false">Other</button>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Career Journey</span>
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-subtitle">Hands-on software development, database, and operational experience.</p>
+        </div>
+
+        <div id="experienceTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-subtitle">Formal computer science training and academic foundations.</p>
+        </div>
+
+        <div id="educationGrid" class="education-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+          <p class="section-subtitle">Open to junior developer roles, internships, and collaborative projects.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card glass-card reveal">
+            <h3>Contact Details</h3>
+            <p class="muted-copy">Reach out via email, phone, Telegram, or social platforms.</p>
+
+            <ul class="contact-methods" id="contactMethods"></ul>
+
+            <div class="contact-social-block">
+              <span class="social-label">Social Profiles</span>
+              <div id="contactSocialLinks" class="social-icon-list"></div>
+            </div>
+          </div>
+
+          <div class="contact-form-card glass-card reveal">
+            <h3>Send a Message</h3>
+            <form id="contactForm" class="styled-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contactName">Your Name <span class="required">*</span></label>
+                  <input type="text" id="contactName" name="name" placeholder="e.g. Sokha Dara" required>
+                  <span class="field-error" id="contactNameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address <span class="required">*</span></label>
+                  <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required>
+                  <span class="field-error" id="contactEmailError"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject">Subject <span class="required">*</span></label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Job Opportunity / Project Inquiry" required>
+                <span class="field-error" id="contactSubjectError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Message <span class="required">*</span></label>
+                <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                <span class="field-error" id="contactMessageError"></span>
+              </div>
+
+              <div id="contactSuccessBanner" class="form-success-banner" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span class="btn-icon" data-icon="send"></span>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-name" id="footerName">KY SENGHUO</span>
+        </a>
+        <p class="footer-tagline" id="footerTagline">Junior Software Developer &bull; Phnom Penh, Cambodia</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+      <div id="footerSocialLinks" class="social-icon-list"></div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="copyrightYear">2026</span> <span id="copyrightName">KY SENGHUO</span>. All rights reserved.</p>
+      <button type="button" id="backToTopBtn" class="btn btn-sm btn-outline" aria-label="Back to top">
+        <span class="btn-icon" data-icon="arrow-up"></span>
+        <span>Back to Top</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div class="modal-dialog glass-card">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close project details">
+        <span class="btn-icon" data-icon="x"></span>
+      </button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
