@@ -6,10 +6,10 @@
     "location": "Phnom Penh, Cambodia",
     "availabilityText": "Available for opportunities",
     "isAvailable": true,
-    "avatar": "assets/images/profile-avatar.svg",
-    "email": "kysenghuo.dev@example.com",
-    "phone": "+855 12 000 000 (Placeholder)",
-    "telegram": "@kysenghuo_placeholder",
+    "avatar": "assets/images/picture.png",
+    "email": "kysenghuo@gmail.com",
+    "phone": "+855 97 701 0560",
+    "telegram": "@kysenghuo",
     "cvFilename": "KY_SENGHUO_CV_2026.html"
   },
   "about": {
@@ -18,7 +18,7 @@
     "personalInfo": [
       { "label": "Full Name", "value": "KY SENGHUO" },
       { "label": "Location", "value": "Phnom Penh, Cambodia" },
-      { "label": "Languages", "value": "Khmer (Native), English (Professional)" },
+      { "label": "Languages", "value": "Khmer, English (Native)" },
       { "label": "Focus Areas", "value": "Web Apps, Mobile Apps, SQL Databases" },
       { "label": "Work Preference", "value": "Full-time / Hybrid / On-site" },
       { "label": "Availability", "value": "Immediate" }
@@ -79,15 +79,8 @@
       "id": "skill-laravel",
       "name": "Laravel",
       "category": "Frameworks and Tools",
-      "proficiency": 82,
+      "proficiency": 70,
       "icon": "layers"
-    },
-    {
-      "id": "skill-bootstrap",
-      "name": "Bootstrap",
-      "category": "Frameworks and Tools",
-      "proficiency": 88,
-      "icon": "layout"
     },
     {
       "id": "skill-flutter",
@@ -131,13 +124,7 @@
       "proficiency": 80,
       "icon": "database"
     },
-    {
-      "id": "skill-firebase",
-      "name": "Firebase",
-      "category": "Database",
-      "proficiency": 76,
-      "icon": "flame"
-    },
+
     {
       "id": "skill-word",
       "name": "Microsoft Word",
@@ -151,13 +138,6 @@
       "category": "Office Skills",
       "proficiency": 88,
       "icon": "table"
-    },
-    {
-      "id": "skill-data-entry",
-      "name": "Data Entry",
-      "category": "Office Skills",
-      "proficiency": 94,
-      "icon": "clipboard"
     },
     {
       "id": "skill-reporting",

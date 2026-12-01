@@ -356,11 +356,32 @@
 }
 
 .avatar-preview-img {
-  width: 92px;
-  height: 92px;
-  border-radius: 20px;
+  /* Scale the 2:3 portrait preview to the available space on screen. */
+  width: min(100%, 4in);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  flex: 0 1 4in;
+  border-radius: 16px;
   object-fit: cover;
+  object-position: center;
   border: 2px solid var(--accent-primary);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.22);
+}
+
+@media print {
+  .avatar-preview-img {
+    width: 4in;
+    height: 6in;
+    max-width: none;
+    aspect-ratio: auto;
+    flex: none;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: cover;
+    object-position: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 
 .avatar-editor-controls {
